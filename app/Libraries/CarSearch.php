@@ -39,7 +39,7 @@ class CarSearch
     }
 
     /**
-     * @param array{q?:string,type?:string,seats?:int,min?:int,max?:int,driver?:string,area?:string,start?:string,end?:string,sort?:string} $f
+     * @param array{q?:string,type?:string,seats?:int,min?:int,max?:int,area?:string,start?:string,end?:string,sort?:string} $f
      * @return array{items:array<int,array>,total:int,pages:int}
      */
     public static function search(array $f, int $page = 1, int $per = 8): array
@@ -65,12 +65,6 @@ class CarSearch
                 return false;
             }
             if (! empty($f['max']) && $c['price'] > (int) $f['max']) {
-                return false;
-            }
-            if (($f['driver'] ?? '') === '1' && ! ($c['with_driver'] || $c['driver_only'])) {
-                return false;
-            }
-            if (($f['driver'] ?? '') === '0' && $c['driver_only']) {
                 return false;
             }
             if (! empty($f['area']) && $c['area'] !== $f['area']) {

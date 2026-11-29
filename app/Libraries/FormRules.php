@@ -184,7 +184,6 @@ class FormRules
             'seats' => ['label' => 'Kapasitas', 'rules' => 'permit_empty|in_list[' . $in(Drivana::SEAT_OPTIONS) . ']', 'errors' => ['in_list' => 'Kapasitas tidak valid.']],
             'min' => ['label' => 'Harga min', 'rules' => 'permit_empty|is_natural', 'errors' => ['is_natural' => 'Harga min harus berupa angka.']],
             'max' => ['label' => 'Harga max', 'rules' => 'permit_empty|is_natural', 'errors' => ['is_natural' => 'Harga max harus berupa angka.']],
-            'driver' => ['label' => 'Pengemudi', 'rules' => 'permit_empty|in_list[0,1]', 'errors' => ['in_list' => 'Pilihan tidak valid.']],
             'area' => ['label' => 'Wilayah', 'rules' => 'permit_empty|in_list[' . $in(Drivana::AREAS) . ']', 'errors' => ['in_list' => 'Wilayah tidak valid.']],
             'start' => ['label' => 'Tanggal mulai', 'rules' => 'permit_empty|valid_date[Y-m-d]', 'errors' => ['valid_date' => 'Tanggal mulai tidak valid.']],
             'end' => ['label' => 'Tanggal selesai', 'rules' => 'permit_empty|valid_date[Y-m-d]', 'errors' => ['valid_date' => 'Tanggal selesai tidak valid.']],

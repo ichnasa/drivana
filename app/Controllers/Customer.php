@@ -35,7 +35,7 @@ class Customer extends BaseController
         if (! $this->validateData($get, FormRules::filter())) {
             return [[], $this->validator->getErrors()];
         }
-        $f = array_intersect_key($get, array_flip(['q', 'type', 'seats', 'min', 'max', 'driver', 'area', 'start', 'end', 'sort', 'page']));
+        $f = array_intersect_key($get, array_flip(['q', 'type', 'seats', 'min', 'max', 'area', 'start', 'end', 'sort', 'page']));
         $f = array_filter($f, fn ($v) => $v !== '' && $v !== null);
         $err = [];
         if (isset($f['min'], $f['max']) && (int) $f['min'] > (int) $f['max']) {
@@ -55,10 +55,10 @@ class Customer extends BaseController
         return [$f, $err];
     }
 
-    /** type/seats/driver come from buttons, so a bad value there means a tampered request: one message. */
+    /** type/seats come from buttons, so a bad value there means a tampered request: one message. */
     private function tamperedAsForm(array $errors): array
     {
-        foreach (['type', 'seats', 'driver', 'sort', 'page', 'area', 'q'] as $k) {
+        foreach (['type', 'seats', 'sort', 'page', 'area', 'q'] as $k) {
             if (isset($errors[$k])) {
                 $errors['form'] = $errors[$k];
             }

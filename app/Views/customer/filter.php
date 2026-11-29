@@ -13,7 +13,6 @@ $err = fn (string $k) => form_error($k);
     <?= partial('components/alerts') ?>
     <input type="hidden" name="type" id="f-type" value="<?= esc($cur('type'), 'attr') ?>">
     <input type="hidden" name="seats" id="f-seats" value="<?= esc($cur('seats'), 'attr') ?>">
-    <input type="hidden" name="driver" id="f-driver" value="<?= esc($cur('driver'), 'attr') ?>">
 
     <div class="panel">
         <h4>Tipe Mobil</h4>
@@ -34,14 +33,6 @@ $err = fn (string $k) => form_error($k);
         <div class="date-grid">
             <div class="field" style="margin:0"><label for="f-min">Harga Min</label><div class="input<?= $err('min') ? ' has-error' : '' ?>"><input id="f-min" name="min" inputmode="numeric" pattern="[0-9]*" data-error="Isi angka saja." placeholder="Rp 0" value="<?= esc($cur('min'), 'attr') ?>" aria-describedby="f-min-error"></div><p class="field-error" id="f-min-error" role="alert"><?= $err('min') ? esc($err('min')) : '' ?></p></div>
             <div class="field" style="margin:0"><label for="f-max">Harga Max</label><div class="input<?= $err('max') ? ' has-error' : '' ?>"><input id="f-max" name="max" inputmode="numeric" pattern="[0-9]*" data-error="Isi angka saja." data-gte="#f-min" data-gte-error="Harga max harus lebih besar dari harga min." placeholder="Rp 0" value="<?= esc($cur('max'), 'attr') ?>" aria-describedby="f-max-error"></div><p class="field-error" id="f-max-error" role="alert"><?= $err('max') ? esc($err('max')) : '' ?></p></div>
-        </div>
-    </div>
-
-    <div class="panel">
-        <h4>Dengan Pengemudi?</h4>
-        <div class="pills" style="display:grid;grid-template-columns:1fr 1fr" data-choice-group data-choice-input="#f-driver" data-toggle>
-            <button type="button" class="chip <?= $cur('driver') === '1' ? 'is-active' : '' ?>" style="justify-content:center;height:44px" data-value="1">Ya</button>
-            <button type="button" class="chip <?= $cur('driver') === '0' ? 'is-active' : '' ?>" style="justify-content:center;height:44px" data-value="0">Tidak</button>
         </div>
     </div>
 
