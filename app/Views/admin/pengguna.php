@@ -17,7 +17,7 @@ $roles = ['' => 'Semua', 'customer' => 'Penyewa', 'mitra' => 'Mitra'];
             <article class="u-card">
                 <div class="u-head"><?= avatar($u['business_name'] ?: $u['name'], 42) ?><div><b><?= esc($u['business_name'] ?: $u['name']) ?></b><small><?= esc($u['email']) ?></small></div><span class="badge <?= $ver[$u['verification_status']][1] ?>"><?= $ver[$u['verification_status']][0] ?></span></div>
                 <div class="u-body"><span><?= icon($u['role'] === 'mitra' ? 'store' : 'user', 14) ?> <?= $u['role'] === 'mitra' ? 'Mitra' : 'Penyewa' ?> · bergabung <?= date_id($u['created_at']) ?></span><?php if (! $isOn): ?><span><?= icon('ban', 14) ?> Akun dinonaktifkan</span><?php endif ?></div>
-                <button class="btn <?= $isOn ? 'btn-secondary' : 'btn-primary' ?>" style="height:44px;font-size:14px" type="button" data-modal-open="user-modal" data-fill-action="<?= site_url('admin/pengguna/' . $u['id'] . '/status') ?>" data-fill-name="<?= esc($u['business_name'] ?: $u['name'], 'attr') ?>" data-fill-verb="<?= $isOn ? 'Nonaktifkan' : 'Aktifkan kembali' ?>"><?= icon($isOn ? 'user-x' : 'user-check', 16) ?> <?= $isOn ? 'Nonaktifkan akun' : 'Aktifkan kembali' ?></button>
+                <button class="btn <?= $isOn ? 'btn-secondary' : 'btn-primary' ?>" style="height:44px;font-size:14px" type="button" data-modal-open="user-modal" data-fill-action="<?= site_url('admin/pengguna/' . $u['id'] . '/status') ?>" data-fill-name="<?= esc($u['business_name'] ?: $u['name'], 'attr') ?>" data-fill-verb="<?= $isOn ? 'Nonaktifkan' : 'Aktifkan kembali' ?>" data-fill-note="<?= $isOn ? 'Akun nonaktif tidak bisa masuk dan mobilnya disembunyikan dari pencarian.' : 'Akun bisa masuk lagi dan mobilnya tampil kembali di pencarian.' ?>"><?= icon($isOn ? 'user-x' : 'user-check', 16) ?> <?= $isOn ? 'Nonaktifkan akun' : 'Aktifkan kembali' ?></button>
             </article>
         <?php endforeach ?>
     </div>
@@ -30,7 +30,7 @@ $roles = ['' => 'Semua', 'customer' => 'Penyewa', 'mitra' => 'Mitra'];
     <form class="modal-box" method="post" data-form-target style="text-align:left">
         <?= csrf_field() ?>
         <h3 id="user-title"><span data-slot="verb"></span>?</h3>
-        <p class="muted" style="margin:-8px 0 16px"><b data-slot="name"></b>. Akun nonaktif tidak bisa masuk dan mobilnya disembunyikan dari pencarian.</p>
+        <p class="muted" style="margin:-8px 0 16px"><b data-slot="name"></b>. <span data-slot="note"></span></p>
         <div class="modal-actions"><button class="btn btn-secondary" type="button" data-modal-close>Batal</button><button class="btn btn-primary" type="submit"><span>Ya, lanjut</span></button></div>
     </form>
 </div>
