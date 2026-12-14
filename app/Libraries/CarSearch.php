@@ -58,7 +58,7 @@ class CarSearch
             if (! empty($f['type']) && $f['type'] !== 'Semua' && $c['type'] !== $f['type']) {
                 return false;
             }
-            if (! empty($f['seats']) && $c['seats'] < (int) $f['seats']) {
+            if (! empty($f['seats']) && (int) $c['seats'] !== (int) $f['seats']) {
                 return false;
             }
             if (! empty($f['min']) && $c['price'] < (int) $f['min']) {

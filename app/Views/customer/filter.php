@@ -24,7 +24,7 @@ $err = fn (string $k) => form_error($k);
     <div class="panel">
         <h4>Kapasitas Penumpang</h4>
         <div class="pills" data-choice-group data-choice-input="#f-seats" data-toggle>
-            <?php foreach ([2, 5, 7] as $s): ?><button type="button" class="chip <?= (string) $cur('seats') === (string) $s ? 'is-active' : '' ?>" data-value="<?= $s ?>"><?= $s ?></button><?php endforeach ?>
+            <?php foreach (Drivana::SEAT_OPTIONS as $s): ?><button type="button" class="chip <?= (string) $cur('seats') === (string) $s ? 'is-active' : '' ?>" data-value="<?= $s ?>"><?= $s ?></button><?php endforeach ?>
         </div>
     </div>
 
