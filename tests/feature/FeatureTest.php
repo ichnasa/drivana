@@ -191,4 +191,65 @@ final class FeatureTest extends CIUnitTestCase
         $this->assertSame(2147483648, \App\Filters\UploadLimitFilter::toBytes('2G'));
         $this->assertSame(0, \App\Filters\UploadLimitFilter::toBytes('0'));
     }
+
+    public function testAdminDashboardAndUserManagementCases(): void
+    {
+        $admin = \App\Libraries\Store::first('users', fn ($u) => $u['role'] === 'admin');
+        $session = ['user' => $admin];
+
+        // TC-A01, TC-A02, TC-A03: Admin Dashboard summary, 7-day trend, recent activities
+        $dash = $this->withSession($session)->get('admin/dashboard');
+        $dash->assertStatus(200);
+        $dash->assertSee('Booking Aktif Hari Ini');
+        $dash->assertSee('booking bulan ini');
+        $dash->assertSee('Pendapatan Bulan Ini');
+        $dash->assertSee('Ringkasan Pengguna');
+        $dash->assertSee('Tren Verifikasi');
+        $dash->assertSee('7 hari terakhir');
+        $dash->assertSee('Aktivitas Terbaru');
+
+        // TC-A04: Admin Pengguna list
+        $users = $this->withSession($session)->get('admin/pengguna');
+        $users->assertStatus(200);
+        $users->assertSee('Budi Hartono');
+        $users->assertSee('budi.h@mail.drivana.test');
+
+        // TC-A05: Filter Customer (Penyewa)
+        $cust = $this->withSession($session)->get('admin/pengguna?peran=customer');
+        $cust->assertStatus(200);
+        $cust->assertSee('Budi Hartono');
+        $cust->assertDontSee('Rental Jaya Abadi');
+
+        // TC-A06: Filter Mitra
+        $mitra = $this->withSession($session)->get('admin/pengguna?peran=mitra');
+        $mitra->assertStatus(200);
+        $mitra->assertSee('Rental Jaya Abadi');
+        $mitra->assertDontSee('Budi Hartono');
+
+        // TC-A07: Search Budi Hartono
+        $search = $this->withSession($session)->get('admin/pengguna?q=Budi+Hartono&peran=');
+        $search->assertStatus(200);
+        $search->assertSee('Budi Hartono');
+        $search->assertDontSee('Maulida Rahmah');
+
+        // TC-A08 & TC-A09: Deactivate and reactivate Budi Hartono
+        $budi = \App\Libraries\Store::first('users', fn ($u) => $u['email'] === 'budi.h@mail.drivana.test');
+        $this->assertSame('active', $budi['status']);
+
+        $this->withSession($session)->post('admin/pengguna/' . $budi['id'] . '/status', [csrf_token() => csrf_hash()])->assertRedirect();
+        $budiOff = \App\Libraries\Store::get('users', (int) $budi['id']);
+        $this->assertSame('inactive', $budiOff['status']);
+
+        $pageOff = $this->withSession($session)->get('admin/pengguna?q=Budi+Hartono');
+        $pageOff->assertSee('Akun dinonaktifkan');
+        $pageOff->assertSee('Aktifkan kembali');
+
+        $this->withSession($session)->post('admin/pengguna/' . $budi['id'] . '/status', [csrf_token() => csrf_hash()])->assertRedirect();
+        $budiOn = \App\Libraries\Store::get('users', (int) $budi['id']);
+        $this->assertSame('active', $budiOn['status']);
+
+        $pageOn = $this->withSession($session)->get('admin/pengguna?q=Budi+Hartono');
+        $pageOn->assertDontSee('Akun dinonaktifkan');
+        $pageOn->assertSee('Nonaktifkan akun');
+    }
 }
