@@ -16,7 +16,7 @@ $sorts = ['rekomendasi' => 'Rekomendasi', 'termurah' => 'Termurah', 'termahal' =
     </form>
 
     <div class="chips" style="margin-top:12px">
-        <a class="chip" href="<?= site_url('filter') ?>" aria-label="Filter"><?= icon('sliders-horizontal', 16) ?> Filter<?= $filterCount ? ' · ' . $filterCount : '' ?></a>
+        <a class="chip" href="<?= site_url('filter') . $keep() ?>" aria-label="Filter"><?= icon('sliders-horizontal', 16) ?> Filter<?= $filterCount ? ' · ' . $filterCount : '' ?></a>
         <?php foreach ($types as $t): ?>
             <a class="chip <?= $t === $type ? 'is-active' : '' ?>" href="<?= site_url('cari') . $keep(['type' => $t === 'Semua' ? null : $t]) ?>"><?= esc($t) ?></a>
         <?php endforeach ?>
