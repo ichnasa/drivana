@@ -31,6 +31,14 @@ class AuthFilter implements FilterInterface
         if ($role !== 'any' && $row['role'] !== $role) {
             return redirect()->to(\App\Libraries\Drivana::home($row['role']));   // signed in, but wrong area
         }
+
+        if ($role !== 'any' && in_array($row['role'], ['customer', 'mitra'], true) && ($row['verification_status'] ?? 'unverified') === 'unverified') {
+            $verifyPath = $row['role'] === 'mitra' ? 'mitra/verifikasi' : 'verifikasi';
+            $path = trim(preg_replace('#^/?index\.php/?#', '', $request->getUri()->getPath()), '/');
+            if ($path !== $verifyPath) {
+                return redirect()->to($verifyPath)->with('error', 'Lengkapi verifikasi KTP, SIM, dan selfie terlebih dahulu.');
+            }
+        }
     }
 
     public function after(RequestInterface $request, ResponseInterface $response, $arguments = null)

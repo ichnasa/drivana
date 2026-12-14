@@ -26,6 +26,7 @@ class Filters extends BaseFilters
      */
     public array $aliases = [
         'csrf'          => CSRF::class,
+        'uploadlimit'   => \App\Filters\UploadLimitFilter::class,
         'auth'          => \App\Filters\AuthFilter::class,
         'premium'       => \App\Filters\PremiumFilter::class,
         'toolbar'       => DebugToolbar::class,
@@ -75,6 +76,7 @@ class Filters extends BaseFilters
     public array $globals = [
         'before' => [
             // 'honeypot',
+            'uploadlimit',
             'csrf',
             // 'invalidchars',
         ],

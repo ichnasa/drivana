@@ -99,6 +99,9 @@ class Account extends BaseController
         if (! in_array($type, Drivana::REQUIRED_DOCS[$me['role']], true)) {
             $this->notFound();
         }
+        if ($sizeErr = $this->oversizedFileErrors(['file' => \App\Libraries\Drivana::DOC_LABELS[$type]])) {
+            return redirect()->to($to)->with('errors', ['doc_' . $type => $sizeErr['file']]);
+        }
         $rules = FormRules::document('file');
         if ($type === 'business') {
             $rules = ['file' => ['label' => 'Dokumen', 'rules' => 'uploaded[file]|max_size[file,5120]|ext_in[file,png,jpg,jpeg,pdf]', 'errors' => ['uploaded' => 'Dokumen wajib diunggah.', 'ext_in' => 'Dokumen harus berformat JPG, PNG, atau PDF.', 'max_size' => 'Dokumen maksimal 5 MB.']]];

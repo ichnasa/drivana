@@ -122,4 +122,73 @@ final class FeatureTest extends CIUnitTestCase
         $res3->assertStatus(200);
         $res3->assertDontSee('Bantuan dan Keluhan');
     }
+
+    public function testUnverifiedCustomerCannotBypassVerifikasi(): void
+    {
+        $id = \App\Libraries\Store::insert('users', [
+            'role' => 'customer',
+            'name' => 'Unverified Test',
+            'email' => 'unverified-test@example.com',
+            'phone' => '081200001111',
+            'password_hash' => password_hash('Test1234', PASSWORD_BCRYPT),
+            'status' => 'active',
+            'verification_status' => 'unverified',
+            'verification_note' => null,
+            'created_at' => \App\Libraries\Drivana::now(),
+            'updated_at' => \App\Libraries\Drivana::now(),
+        ]);
+
+        try {
+            $session = ['user' => ['id' => $id, 'role' => 'customer']];
+
+            $resBeranda = $this->withSession($session)->get('beranda');
+            $resBeranda->assertRedirectTo(site_url('verifikasi'));
+
+            $resBooking = $this->withSession($session)->get('booking/1');
+            $resBooking->assertRedirectTo(site_url('verifikasi'));
+
+            $resVerif = $this->withSession($session)->get('verifikasi');
+            $resVerif->assertStatus(200);
+        } finally {
+            \App\Libraries\Store::remove('users', $id);
+        }
+    }
+
+    public function testUnverifiedMitraCannotBypassVerifikasi(): void
+    {
+        $id = \App\Libraries\Store::insert('users', [
+            'role' => 'mitra',
+            'name' => 'Mitra Unverified',
+            'business_name' => 'Mitra Unverified',
+            'email' => 'mitra-unverified-test@example.com',
+            'phone' => '081200002222',
+            'whatsapp' => '081200002222',
+            'password_hash' => password_hash('Test1234', PASSWORD_BCRYPT),
+            'status' => 'active',
+            'verification_status' => 'unverified',
+            'verification_note' => null,
+            'created_at' => \App\Libraries\Drivana::now(),
+            'updated_at' => \App\Libraries\Drivana::now(),
+        ]);
+
+        try {
+            $session = ['user' => ['id' => $id, 'role' => 'mitra']];
+
+            $resDash = $this->withSession($session)->get('mitra/dashboard');
+            $resDash->assertRedirectTo(site_url('mitra/verifikasi'));
+
+            $resVerif = $this->withSession($session)->get('mitra/verifikasi');
+            $resVerif->assertStatus(200);
+        } finally {
+            \App\Libraries\Store::remove('users', $id);
+        }
+    }
+
+    public function testUploadLimitFilterToBytes(): void
+    {
+        $this->assertSame(8388608, \App\Filters\UploadLimitFilter::toBytes('8M'));
+        $this->assertSame(524288, \App\Filters\UploadLimitFilter::toBytes('512K'));
+        $this->assertSame(2147483648, \App\Filters\UploadLimitFilter::toBytes('2G'));
+        $this->assertSame(0, \App\Filters\UploadLimitFilter::toBytes('0'));
+    }
 }

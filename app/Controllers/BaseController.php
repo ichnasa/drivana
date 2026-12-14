@@ -21,15 +21,17 @@ abstract class BaseController extends Controller
         parent::initController($request, $response, $logger);
     }
 
+    private ?array $meRow = null;
+
     /** Fresh row of the signed-in user (the session only keeps id + role). */
     protected function me(): array
     {
-        static $row = null;
-        if ($row === null) {
-            $row = \App\Libraries\Store::get('users', (int) (session('user')['id'] ?? 0)) ?: [];
+        $id = (int) (session('user')['id'] ?? 0);
+        if ($this->meRow === null || (int) ($this->meRow['id'] ?? 0) !== $id) {
+            $this->meRow = \App\Libraries\Store::get('users', $id) ?: [];
         }
 
-        return $row;
+        return $this->meRow;
     }
 
     protected function role(): string
@@ -49,5 +51,19 @@ abstract class BaseController extends Controller
     protected function notFound(): never
     {
         throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+    }
+
+    /** Return size errors for any file inputs rejected by PHP's upload_max_filesize / MAX_FILE_SIZE. */
+    protected function oversizedFileErrors(array $fields): array
+    {
+        $err = [];
+        foreach ($fields as $name => $label) {
+            $file = $this->request->getFile($name);
+            if ($file && in_array($file->getError(), [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
+                $err[$name] = $label . ' maksimal 5 MB (melebihi batas unggah server).';
+            }
+        }
+
+        return $err;
     }
 }

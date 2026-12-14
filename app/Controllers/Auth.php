@@ -257,6 +257,9 @@ class Auth extends BaseController
 
     public function doVerifikasi()
     {
+        if ($sizeErr = $this->oversizedFileErrors(['ktp' => 'Foto KTP', 'sim' => 'Foto SIM', 'selfie' => 'Foto selfie'])) {
+            return $this->backWith('verifikasi', $sizeErr);
+        }
         if (! $this->validate(FormRules::verifikasi())) {
             return $this->backWith('verifikasi', $this->validator->getErrors());
         }
@@ -298,6 +301,9 @@ class Auth extends BaseController
 
     public function doMitraRegister()
     {
+        if ($sizeErr = $this->oversizedFileErrors(['document' => 'Dokumen bisnis'])) {
+            return $this->backWith('mitra/register', $sizeErr);
+        }
         if (! $this->validate(FormRules::mitraRegister())) {
             return $this->backWith('mitra/register', $this->validator->getErrors());
         }
@@ -326,6 +332,9 @@ class Auth extends BaseController
 
     public function doMitraVerifikasi()
     {
+        if ($sizeErr = $this->oversizedFileErrors(['ktp' => 'Foto KTP', 'sim' => 'Foto SIM', 'selfie' => 'Foto selfie'])) {
+            return $this->backWith('mitra/verifikasi', $sizeErr);
+        }
         if (! $this->validate(FormRules::mitraVerifikasi())) {
             return $this->backWith('mitra/verifikasi', $this->validator->getErrors());
         }
