@@ -700,7 +700,7 @@ a.car-card:hover, a.car-row:hover, a.fleet-card:hover, a.conv:hover { box-shadow
 .auth .logo-box.icon-box { color: #fff; }
 .auth h1, .auth .title { color: #fff; font-size: 32px; line-height: 40px; }
 .auth .lead { color: rgba(255, 255, 255, .9); }
-.auth .field > label { color: rgba(255, 255, 255, .92); }
+.auth .field > label:not(.upload):not(.selfie):not(.file-row) { color: rgba(255, 255, 255, .92); }
 .auth .input { background: rgba(255, 255, 255, .16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .32); color: rgba(255, 255, 255, .85); }
 .auth .input:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); }
 .auth .input input { color: #fff; }
@@ -722,7 +722,9 @@ a.car-card:hover, a.car-row:hover, a.fleet-card:hover, a.conv:hover { box-shadow
 .auth .stepper .s.is-done, .auth .stepper .s.is-current { background: #fff; color: var(--brand); }
 .auth .stepper .bar { background: rgba(255, 255, 255, .35); }
 .auth .stepper .bar.is-done { background: #fff; }
-.auth .panel h4, .auth label { color: #fff; }
+.auth .panel h4, .auth label:not(.upload):not(.selfie) { color: #fff; }
+.auth label.upload, .auth label.selfie { color: var(--ink); }
+.auth .upload.has-error, .auth .selfie.has-error { color: var(--error-ink); }
 .auth .demo { color: var(--ink); }
 .hero-photo .badge-black { background: var(--brand); color: #fff; }
 .detail-head .price { white-space: nowrap; }

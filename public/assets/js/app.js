@@ -290,15 +290,18 @@
     const label = tile.querySelector('[data-upload-label]');
     input.addEventListener('change', async () => {
       if (!input.files.length) return;
-      if (label) label.textContent = 'Memproses foto…';
-      input.dataset.busy = '1';
       const original = input.files[0];
-      const file = await shrink(original);
-      delete input.dataset.busy;
-      if (file !== original && window.DataTransfer) {
-        const dt = new DataTransfer();
-        dt.items.add(file);
-        input.files = dt.files;
+      const max = Number(input.dataset.maxMb || 0);
+      if (!max || original.size <= max * 1048576) {
+        if (label) label.textContent = 'Memproses foto…';
+        input.dataset.busy = '1';
+        const file = await shrink(original);
+        delete input.dataset.busy;
+        if (file !== original && window.DataTransfer) {
+          const dt = new DataTransfer();
+          dt.items.add(file);
+          input.files = dt.files;
+        }
       }
       const msg = check(input);
       show(input, msg);
