@@ -10,7 +10,7 @@
     <form class="searchbar" action="<?= site_url('cari') ?>" method="get">
         <?= icon('search', 20) ?>
         <input type="search" name="q" placeholder="Cari mobil atau rental" aria-label="Cari mobil">
-        <a class="filter-btn" href="<?= site_url('filter') ?>" aria-label="Filter"><?= icon('sliders-horizontal', 18) ?></a>
+        <span class="filter-btn" aria-hidden="true"><?= icon('sliders-horizontal', 18) ?></span>
     </form>
 </div>
 
